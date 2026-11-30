@@ -1,5 +1,9 @@
 # Fortune in One Breath
 
+[![make.fun](https://make.fun/badge/u-carbon-forge-fortune-in-one-breath-c5dd8626.svg)](https://make.fun/c/u-carbon-forge-fortune-in-one-breath-c5dd8626)
+[![rank](https://make.fun/badge/u-carbon-forge-fortune-in-one-breath-c5dd8626/rsronihasan5/u-carbon-forge-fortune-in-one-breath-c5dd8626/rank.svg)](https://make.fun/c/u-carbon-forge-fortune-in-one-breath-c5dd8626)
+[![reward](https://make.fun/badge/u-carbon-forge-fortune-in-one-breath-c5dd8626/rsronihasan5/u-carbon-forge-fortune-in-one-breath-c5dd8626/reward.svg)](https://make.fun/c/u-carbon-forge-fortune-in-one-breath-c5dd8626)
+
 Entry for the make.fun bounty **Fortune in One Breath**
 (`u-carbon-forge-fortune-in-one-breath-c5dd8626`, $2, winner takes all,
 entries close Dec 1, 2026 16:25 Dhaka).
