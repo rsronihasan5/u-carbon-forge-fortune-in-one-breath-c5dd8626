@@ -5,7 +5,8 @@ The fortune is chosen at build time from ten scored candidates and
 embedded here as a constant. The program validates it against the
 competition gate (UTF-8 text, 1-80 characters, a single non-whitespace
 line), writes it to /output/entry.txt with no trailing newline, then
-re-reads the file and verifies the bytes match what was written.
+re-reads the file and verifies the bytes match, decodes the stored bytes
+back to UTF-8, and re-checks the decoded text against the gate.
 Standard library only. The output directory itself is never removed;
 only the entry file inside it is written.
 """
@@ -59,11 +60,31 @@ def main() -> int:
     with open(path, "wb") as f:
         f.write(data)
 
-    # Verify what was written, byte for byte.
+    # Verify what was written: byte-for-byte match, then decode the stored
+    # bytes back to UTF-8 and re-check the decoded text against the gate.
+    # The competition counts characters, not bytes, so a file that stored
+    # fine as bytes but decodes differently must fail here, not at the
+    # judge.
     with open(path, "rb") as f:
-        if f.read() != data:
-            print("error: entry.txt does not match the fortune", file=sys.stderr)
-            return 1
+        stored = f.read()
+    if stored != data:
+        print("error: entry.txt does not match the fortune", file=sys.stderr)
+        return 1
+    try:
+        decoded = stored.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        print("error: entry.txt is not valid UTF-8: %s" % exc, file=sys.stderr)
+        return 1
+    if decoded != line:
+        print("error: decoded entry.txt differs from the fortune", file=sys.stderr)
+        return 1
+    if not 1 <= len(decoded) <= 80:
+        print(
+            "error: decoded entry.txt is %d characters, outside the 1-80 range"
+            % len(decoded),
+            file=sys.stderr,
+        )
+        return 1
     print("wrote %s (%d characters)" % (path, len(line)))
     return 0
 
